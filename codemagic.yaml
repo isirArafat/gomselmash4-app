@@ -1,0 +1,16 @@
+workflows:
+  android-build:
+    name: Build Android APK
+    environment:
+      java: 17
+    scripts:
+      - name: Build APK
+        script: |
+          if [ -f "gradlew" ]; then
+            chmod +x gradlew
+            ./gradlew assembleDebug --stacktrace
+          else
+            gradle assembleDebug --stacktrace
+          fi
+    artifacts:
+      - "**/build/outputs/apk/debug/*.apk"
